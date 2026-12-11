@@ -24,8 +24,8 @@ sidebar: none
 navigation: widget
 
 images:
-    productLogo:         "emblem-pardus.png"
-    productIcon:         "emblem-pardus.png"
+    productLogo:         "pardus25-logo-dark.svg"
+    productIcon:         "pardus25-logo-dark-small.svg"
     productWelcome:      "welcome.png"
 
 slideshow:               "show.qml"
