@@ -62,12 +62,17 @@ Presentation
     Slide {
         anchors.fill: parent
 
+        Rectangle {
+            anchors.fill: parent
+            color: "#c3eaf1"
+        }
+
         Image {
             id: background
             source: "slide" + presentation.currentSlide + ".png"
 
             anchors.fill: parent
-            fillMode: Image.Stretch
+            fillMode: Image.PreserveAspectFit
 
             MouseArea {
                 anchors.fill: parent
