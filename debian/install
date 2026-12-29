@@ -1,4 +1,5 @@
 etc/calamares etc/
+etc/profile.d etc/
 usr/lib/calamares usr/lib/
 usr/share/calamares usr/share
 usr/share/applications usr/share/

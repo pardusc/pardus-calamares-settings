@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# Remove the live installer shortcut from the installed system.
+#
+
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+
+if [ -z "$CHROOT" ]; then
+    echo "Could not determine target root" >&2
+    exit 1
+fi
+
+for dir in "$CHROOT/home" "$CHROOT/root"; do
+    if [ -d "$dir" ]; then
+        find "$dir" -maxdepth 3 -type f -name 'install-pardus.desktop' -delete 2>/dev/null
+    fi
+done
+
+# The package itself is removed from the target by packages.conf as well;
+# drop the login script explicitly so it cannot recreate the shortcut.
+rm -f "$CHROOT/etc/profile.d/pardus-calamares-installer.sh"
+
+exit 0

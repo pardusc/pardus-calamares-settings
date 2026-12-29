@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "remove-installer-desktop"
+interface:  "process"
+command:    "/usr/share/calamares/helpers/calamares-remove-installer-desktop"
+timeout:    60
