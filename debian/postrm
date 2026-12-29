@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove)
+        # Restore the original Calamares launcher.
+        dpkg-divert --quiet --rename --package pardus-calamares-settings \
+                    --remove /usr/share/applications/calamares.desktop
+    ;;
+esac
+
+#DEBHELPER#

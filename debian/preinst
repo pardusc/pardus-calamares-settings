@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    install|upgrade)
+        # Hide the upstream Calamares launcher; this package ships its own.
+        dpkg-divert --quiet --package pardus-calamares-settings \
+                    --divert /usr/share/applications/calamares.desktop.orig \
+                    --rename /usr/share/applications/calamares.desktop
+    ;;
+esac
+
+#DEBHELPER#
